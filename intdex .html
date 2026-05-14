@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ternisha Coley-Forbes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;--white:#f5f2ee;--orange:#ff4d00;
+  --mid:#141414;--muted:#555;
+  --display:'Bebas Neue',sans-serif;--body:'Barlow',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--body);font-weight:300;overflow-x:hidden;cursor:none}
+
+#cur{width:12px;height:12px;background:var(--orange);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999}
+#cur2{width:40px;height:40px;border:1px solid var(--orange);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;opacity:.35}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1c1c1c}
+.logo{font-family:var(--display);font-size:1.5rem;letter-spacing:.06em;color:var(--white);text-decoration:none}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--orange)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 40px 64px;position:relative;overflow:hidden}
+.ticker-wrap{overflow:hidden;border-top:1px solid #1e1e1e;border-bottom:1px solid #1e1e1e;padding:12px 0;margin-bottom:44px}
+.ticker{display:flex;animation:tick 20s linear infinite;white-space:nowrap}
+.ticker span{font-family:var(--display);font-size:.95rem;letter-spacing:.22em;color:var(--muted);padding:0 36px;text-transform:uppercase}
+.ticker .acc{color:var(--orange)}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.kicker{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;opacity:0;animation:up .7s .1s forwards}
+.hero-title{font-family:var(--display);font-size:clamp(5rem,13vw,12rem);line-height:.92;letter-spacing:.02em;opacity:0;animation:up .8s .25s forwards}
+.hero-title .stroke{-webkit-text-stroke:1.5px var(--white);color:transparent}
+.hero-title .orange{color:var(--orange)}
+
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:40px;gap:32px;flex-wrap:wrap;opacity:0;animation:up .7s .5s forwards}
+.hero-bio{max-width:380px;font-size:.93rem;line-height:1.78;color:#999}
+.hero-bio strong{color:var(--white);font-weight:600}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid #2a2a2a;padding:8px 18px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#666;transition:border-color .2s,color .2s}
+.pill.on,.pill:hover{border-color:var(--orange);color:var(--orange)}
+
+.hero-scroll{position:absolute;right:40px;bottom:64px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn 1s .9s forwards}
+.hero-scroll span{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl}
+.sline{width:1px;height:56px;background:linear-gradient(to bottom,var(--orange),transparent);animation:pulse 2s infinite}
+
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* STAT STRIP */
+.stats{background:var(--orange);display:grid;grid-template-columns:repeat(4,1fr)}
+.sb{padding:36px 32px;border-right:1px solid rgba(0,0,0,.18)}
+.sb:last-child{border-right:none}
+.sn{font-family:var(--display);font-size:3rem;color:var(--black);line-height:1}
+.sl{font-size:.74rem;color:rgba(0,0,0,.58);letter-spacing:.04em;text-transform:uppercase;margin-top:6px}
+
+/* WORK */
+#work{padding:100px 40px;background:var(--black)}
+.s-label{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:14px;margin-bottom:52px}
+.s-label::before{content:'';width:28px;height:1px;background:var(--orange)}
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;gap:24px;flex-wrap:wrap}
+.work-head h2{font-family:var(--display);font-size:clamp(3rem,7vw,6rem);line-height:.95;letter-spacing:.02em}
+.work-head h2 .stroke{-webkit-text-stroke:1px var(--white);color:transparent}
+.work-head p{max-width:260px;color:var(--muted);font-size:.86rem;line-height:1.72}
+
+.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+.proj{position:relative;overflow:hidden;background:var(--mid);cursor:none}
+.proj:nth-child(1){grid-column:span 8}
+.proj:nth-child(2){grid-column:span 4}
+.proj:nth-child(3){grid-column:span 4}
+.proj:nth-child(4){grid-column:span 8}
+.proj:nth-child(5){grid-column:span 6}
+.proj:nth-child(6){grid-column:span 6}
+
+.proj-thumb{padding-bottom:60%;position:relative;overflow:hidden}
+.proj-thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:none;pointer-events:none}
+.proj-cover{position:absolute;inset:0;background:rgba(10,10,10,.58);display:flex;align-items:center;justify-content:center;transition:background .4s}
+.proj:hover .proj-cover{background:rgba(10,10,10,.12)}
+.play{width:50px;height:50px;border:1.5px solid var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s,transform .3s}
+.proj:hover .play{border-color:var(--orange);background:var(--orange);transform:scale(1.1)}
+.play svg{margin-left:4px}
+
+.proj-info{padding:18px 22px 24px;border-top:2px solid var(--black)}
+.proj-tag{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:5px}
+.proj-title{font-family:var(--display);font-size:1.3rem;letter-spacing:.04em;margin-bottom:5px}
+.proj-desc{font-size:.79rem;color:var(--muted);line-height:1.62}
+.proj-views{margin-top:9px;font-size:.7rem;letter-spacing:.08em;color:#444}
+.proj-views strong{color:#888}
+
+/* ABOUT */
+#about{padding:100px 40px;background:var(--mid);display:grid;grid-template-columns:5fr 4fr;gap:80px;align-items:start}
+.about-left h2{font-family:var(--display);font-size:clamp(2.5rem,5vw,4.5rem);line-height:.95;letter-spacing:.02em;margin-bottom:30px}
+.stroke{-webkit-text-stroke:1px var(--white);color:transparent}
+.about-left p{color:#999;font-size:.93rem;line-height:1.82;margin-bottom:16px}
+.about-left p strong{color:var(--white)}
+
+.skills{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.sk{padding:18px 0;border-top:1px solid #222}
+.sk h4{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:5px}
+.sk p{font-size:.8rem;color:var(--muted);line-height:1.55}
+
+.about-right{position:sticky;top:96px}
+.method-box{border:1px solid #222;padding:32px}
+.method-box h3{font-family:var(--display);font-size:1.9rem;letter-spacing:.04em;margin-bottom:22px;color:var(--orange)}
+.mi{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #1c1c1c}
+.mi:last-child{border-bottom:none}
+.mn{font-family:var(--display);font-size:1.1rem;color:#2a2a2a;min-width:26px}
+.mt h4{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--white);margin-bottom:4px}
+.mt p{font-size:.78rem;color:var(--muted);line-height:1.55}
+
+/* DISCIPLINES */
+#disciplines{padding:100px 40px;background:var(--black)}
+.disc-list{border-top:1px solid #1c1c1c}
+.disc{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid #1c1c1c;transition:padding-left .25s}
+.disc:hover{padding-left:18px}
+.disc:hover .dn,.disc:hover .dname{color:var(--orange)}
+.disc-left{display:flex;align-items:baseline;gap:26px}
+.dn{font-family:var(--display);font-size:.9rem;color:#2a2a2a;min-width:22px;transition:color .25s}
+.dname{font-family:var(--display);font-size:clamp(1.8rem,4vw,3rem);letter-spacing:.02em;transition:color .25s}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid #1e1e1e;padding:5px 12px}
+
+/* CONTACT */
+#contact{padding:120px 40px;background:var(--orange);position:relative;overflow:hidden}
+#contact::before{content:'LETS GROW';font-family:var(--display);font-size:clamp(6rem,18vw,17rem);line-height:.85;color:rgba(0,0,0,.08);position:absolute;top:50%;left:40px;transform:translateY(-50%);white-space:nowrap;pointer-events:none;letter-spacing:.02em}
+.ci{position:relative;z-index:1}
+#contact h2{font-family:var(--display);font-size:clamp(3.5rem,9vw,8rem);line-height:.9;letter-spacing:.02em;color:var(--black);margin-bottom:28px}
+#contact p{color:rgba(0,0,0,.6);font-size:.95rem;max-width:400px;line-height:1.78;margin-bottom:40px}
+.cta{display:inline-block;background:var(--black);color:var(--white);text-decoration:none;padding:17px 50px;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;transition:background .25s,color .25s}
+.cta:hover{background:var(--white);color:var(--black)}
+
+footer{background:var(--black);border-top:1px solid #1a1a1a;padding:30px 40px;display:flex;justify-content:space-between;align-items:center}
+footer p{font-size:.7rem;color:var(--muted)}
+.ft{display:flex;gap:22px}
+.ft a{font-size:.7rem;color:var(--muted);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.ft a:hover{color:var(--orange)}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.on{opacity:1;pointer-events:all}
+.modal-inner{width:min(900px,92vw);aspect-ratio:16/9;position:relative}
+.modal-inner iframe{width:100%;height:100%;border:none}
+.mclose{position:absolute;top:-46px;right:0;background:none;border:none;color:var(--white);font-family:var(--body);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;cursor:none;opacity:.7;transition:opacity .2s,color .2s}
+.mclose:hover{opacity:1;color:var(--orange)}
+
+@media(max-width:860px){
+  nav{padding:18px 24px}.nav-links{display:none}
+  .hero,.stats,.s-label,#work,#about,#disciplines,#contact,footer{padding-left:24px;padding-right:24px}
+  .hero{padding-bottom:56px}.hero-scroll{display:none}
+  .stats{grid-template-columns:1fr 1fr}.sb:nth-child(2){border-right:none}
+  .proj:nth-child(n){grid-column:span 12}
+  #about{grid-template-columns:1fr;gap:48px}.about-right{position:static}
+  .chips{display:none}
+  footer{flex-direction:column;gap:14px;text-align:center}
+  #contact::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <button class="mclose" id="mclose">✕ Close</button>
+    <iframe id="mframe" allowfullscreen allow="autoplay;encrypted-media"></iframe>
+  </div>
+</div>
+
+<nav>
+  <a href="#" class="logo">T<span>.</span>CF</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#disciplines">What I Do</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>Product Management</span><span class="acc">✦</span>
+      <span>Social Media</span><span class="acc">✦</span>
+      <span>User Experience</span><span class="acc">✦</span>
+      <span>Brand Strategy</span><span class="acc">✦</span>
+      <span>Creative Direction</span><span class="acc">✦</span>
+      <span>Product Management</span><span class="acc">✦</span>
+      <span>Social Media</span><span class="acc">✦</span>
+      <span>User Experience</span><span class="acc">✦</span>
+      <span>Brand Strategy</span><span class="acc">✦</span>
+      <span>Creative Direction</span><span class="acc">✦</span>
+    </div>
+  </div>
+  <p class="kicker">Portfolio — Ternisha Coley-Forbes</p>
+  <h1 class="hero-title">
+    <div>BUILDING</div>
+    <div class="stroke">THINGS</div>
+    <div class="orange" style="color:var(--orange)">THAT WORK.</div>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-bio">Marketing-led creative based in <strong>north west London.</strong> I think in systems, work in content, and build brands from scratch. Moving into <strong>Product Management & UX</strong> — with the work to back it up.</p>
+    <div class="pills">
+      <span class="pill on">PM</span>
+      <span class="pill">UX</span>
+      <span class="pill">Social</span>
+      <span class="pill">Strategy</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="sline"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="sb"><div class="sn">230%</div><div class="sl">Instagram growth delivered</div></div>
+  <div class="sb"><div class="sn">53.8K</div><div class="sl">Views — single piece of content</div></div>
+  <div class="sb"><div class="sn">1st</div><div class="sl">Class Honours — Fashion Media</div></div>
+  <div class="sb"><div class="sn">0→1</div><div class="sl">Brand built & launched in 6 weeks</div></div>
+</div>
+
+<section id="work">
+  <p class="s-label">Selected Work</p>
+  <div class="work-head">
+    <h2>THE <span class="stroke">WORK</span></h2>
+    <p>Real projects. Real results. Click any card to watch.</p>
+  </div>
+  <div class="proj-grid">
+
+    <div class="proj" data-vid="5CqDgh7p_Zs">
+      <div class="proj-thumb">
+        <iframe src="https://www.youtube.com/embed/5CqDgh7p_Zs?mute=1&loop=1&playlist=5CqDgh7p_Zs&controls=0&rel=0" tabindex="-1"></iframe>
+        <div class="proj-cover"><div class="play"><svg width="13" height="15" viewBox="0 0 13 15" fill="none"><path d="M1 1l11 6.5L1 14V1z" fill="white"/></svg></div></div>
+      </div>
+      <div class="proj-info">
+        <p class="proj-tag">Brand Film · Product Strategy</p>
+        <h3 class="proj-title">PAS DE RÈGLES — Brand Identity Film</h3>
+        <p class="proj-desc">Directed end-to-end. Identified the gap: streetwear brands claim the streets but don't show up there. Defined the concept, led casting, shot on location with subtle identity props — no speech, no explanation.</p>
+        <p class="proj-views">Monae Fashion · <strong>53.8K views</strong></p>
+      </div>
+    </div>
+
+    <div class="proj" data-vid="DWlDI2KxF1s">
+      <div class="proj-thumb">
+        <iframe src="https://www.youtube.com/embed/DWlDI2KxF1s?mute=1&loop=1&playlist=DWlDI2KxF1s&controls=0&rel=0" tabindex="-1"></iframe>
+        <div class="proj-cover"><div class="play"><svg width="13" height="15" viewBox="0 0 13 15" fill="none"><path d="M1 1l11 6.5L1 14V1z" fill="white"/></svg></div></div>
+      </div>
+      <div class="proj-info">
+        <p class="proj-tag">Content Direction · UX Thinking</p>
+        <h3 class="proj-title">TRUTH ABOUT TRENDS & IDENTITY</h3>
+        <p class="proj-desc">User insight-led piece. Translated an audience pain point — losing identity to trend cycles — into a visual concept: static subject, motion-blurred world.</p>
+        <p class="proj-views"><strong>16.1K views</strong></p>
+      </div>
+    </div>
+
+    <div class="proj" data-vid="dQw4w9WgXcQ">
+      <div class="proj-thumb">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?mute=1&loop=1&playlist=dQw4w9WgXcQ&controls=0&rel=0" tabindex="-1"></iframe>
+        <div class="proj-cover"><div class="play"><svg width="13" height="15" viewBox="0 0 13 15" fill="none"><path d="M1 1l11 6.5L1 14V1z" fill="white"/></svg></div></div>
+      </div>
+      <div class="proj-info">
+        <p class="proj-tag">Social · Stakeholder Management</p>
+        <h3 class="proj-title">PICTUREHOUSE CINEMA — Social Content</h3>
+        <p class="proj-desc">Personality-led content within strict brand guidelines. Adapted trend formats to fit an established UK brand — film promos, seasonal offers, in-house events.</p>
+        <p class="proj-views">Picturehouse Cinema · Established brand</p>
+      </div>
+    </div>
+
+    <div class="proj" data-vid="dQw4w9WgXcQ">
+      <div class="proj-thumb">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?mute=1&loop=1&playlist=dQw4w9WgXcQ&controls=0&rel=0" tabindex="-1"></iframe>
+        <div class="proj-cover"><div class="play"><svg width="13" height="15" viewBox="0 0 13 15" fill="none"><path d="M1 1l11 6.5L1 14V1z" fill="white"/></svg></div></div>
+      </div>
+      <div class="proj-info">
+        <p class="proj-tag">Product Management · 0→1</p>
+        <h3 class="proj-title">MINDYOU° — Digital Product Launch</h3>
+        <p class="proj-desc">Built from zero: trademark, Shopify store, legal policies, ebook product, Meta Ads, email system. Full product ownership — from roadmap to first sale.</p>
+        <p class="proj-views">MindYOU° · mindyou.health</p>
+      </div>
+    </div>
+
+    <div class="proj" data-vid="dQw4w9WgXcQ">
+      <div class="proj-thumb">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?mute=1&loop=1&playlist=dQw4w9WgXcQ&controls=0&rel=0" tabindex="-1"></iframe>
+        <div class="proj-cover"><div class="play"><svg width="13" height="15" viewBox="0 0 13 15" fill="none"><path d="M1 1l11 6.5L1 14V1z" fill="white"/></svg></div></div>
+      </div>
+      <div class="proj-info">
+        <p class="proj-tag">Growth Strategy · Analytics</p>
+        <h3 class="proj-title">MONAE FASHION — 230% Growth</h3>
+        <p class="proj-desc">Defined content pillars, built a cross-format system, tested and iterated. Grew organic Instagram reach by 230% — data tracked, results delivered.</p>
+        <p class="proj-views">Monae Fashion · <strong>12.3K views</strong></p>
+      </div>
+    </div>
+
+    <div class="proj" data-vid="dQw4w9WgXcQ">
+      <div class="proj-thumb">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?mute=1&loop=1&playlist=dQw4w9WgXcQ&controls=0&rel=0" tabindex="-1"></iframe>
+        <div class="proj-cover"><div class="play"><svg width="13" height="15" viewBox="0 0 13 15" fill="none"><path d="M1 1l11 6.5L1 14V1z" fill="white"/></svg></div></div>
+      </div>
+      <div class="proj-info">
+        <p class="proj-tag">PR · Campaign Communications</p>
+        <h3 class="proj-title">IPR LONDON — PR & Campaign Work</h3>
+        <p class="proj-desc">Supported campaign delivery and comms strategy at an independent London PR agency. Cross-functional collaboration, stakeholder management, deadline-driven delivery.</p>
+        <p class="proj-views">IPR London · Internship</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-left">
+    <p class="s-label">About</p>
+    <h2>STRATEGY <span class="stroke">FIRST.</span><br>ALWAYS.</h2>
+    <p>I'm a marketing-led creative with a <strong>First Class Honours degree in Fashion Media & Promotion.</strong> My background spans social media management, PR, events, brand building, and product ownership.</p>
+    <p>I'm moving into Product Management and UX — not as a pivot, but as a natural evolution. I've been doing the thinking already: defining problems, building solutions, shipping products, measuring results.</p>
+    <p>What makes me different: I understand <strong>how content works, why audiences behave the way they do,</strong> and how to use that to make better product decisions.</p>
+    <div class="skills">
+      <div class="sk"><h4>Product</h4><p>Roadmapping, go-to-market, Shopify, product ownership, PRINCE2 (in progress)</p></div>
+      <div class="sk"><h4>UX</h4><p>User research, content architecture, personas, information hierarchy</p></div>
+      <div class="sk"><h4>Marketing</h4><p>Meta Ads, Omnisend, organic social, content strategy, campaign analytics</p></div>
+      <div class="sk"><h4>Tools</h4><p>Canva, Shopify, Notion, Facebook Ads Manager, Figma (learning)</p></div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="method-box">
+      <h3>HOW I WORK</h3>
+      <div class="mi"><span class="mn">01</span><div class="mt"><h4>Brand Identity First</h4><p>Start with who the brand is, who it's for, and what it stands for. Everything flows from this.</p></div></div>
+      <div class="mi"><span class="mn">02</span><div class="mt"><h4>Audience Before Platform</h4><p>Understand how people actually consume content, then decide where and how to show up.</p></div></div>
+      <div class="mi"><span class="mn">03</span><div class="mt"><h4>Ship & Iterate</h4><p>Shoot, edit, publish, analyse. Content that doesn't get made doesn't get results.</p></div></div>
+      <div class="mi"><span class="mn">04</span><div class="mt"><h4>Content as Communication</h4><p>Every piece should exist for a reason — not to fill a grid, but to say something real.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="disciplines">
+  <p class="s-label">What I Do</p>
+  <div class="disc-list">
+    <div class="disc"><div class="disc-left"><span class="dn">01</span><span class="dname">PRODUCT MANAGEMENT</span></div><div class="chips"><span class="chip">Roadmapping</span><span class="chip">Go-to-Market</span><span class="chip">0→1 Builds</span></div></div>
+    <div class="disc"><div class="disc-left"><span class="dn">02</span><span class="dname">USER EXPERIENCE</span></div><div class="chips"><span class="chip">Research</span><span class="chip">Content Architecture</span><span class="chip">Personas</span></div></div>
+    <div class="disc"><div class="disc-left"><span class="dn">03</span><span class="dname">SOCIAL MEDIA MARKETING</span></div><div class="chips"><span class="chip">Organic Growth</span><span class="chip">Paid Social</span><span class="chip">Content Systems</span></div></div>
+    <div class="disc"><div class="disc-left"><span class="dn">04</span><span class="dname">BRAND STRATEGY</span></div><div class="chips"><span class="chip">Positioning</span><span class="chip">Identity</span><span class="chip">Creative Direction</span></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="ci">
+    <h2>LET'S<br>BUILD.</h2>
+    <p>Open to product management roles, UX opportunities, and social media strategy projects. North west London based — remote friendly.</p>
+    <a href="mailto:thaforbes1402@gmail.com" class="cta">Get In Touch</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Ternisha Coley-Forbes</p>
+  <div class="ft">
+    <a href="https://www.linkedin.com/in/ternisha-shyanne-coley-forbes" target="_blank">LinkedIn</a>
+    <a href="#">Instagram</a>
+    <a href="#">Download CV</a>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx-6}px,${my-6}px)`;});
+(function loop(){rx+=(mx-rx-20)*.1;ry+=(my-ry-20)*.1;cur2.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop);})();
+
+const modal=document.getElementById('modal'),mframe=document.getElementById('mframe');
+document.querySelectorAll('.proj').forEach(p=>{p.addEventListener('click',()=>{mframe.src=`https://www.youtube.com/embed/${p.dataset.vid}?autoplay=1&rel=0`;modal.classList.add('on');});});
+document.getElementById('mclose').addEventListener('click',close);
+modal.addEventListener('click',e=>{if(e.target===modal)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+function close(){modal.classList.remove('on');mframe.src='';}
+
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});},{threshold:.08});
+document.querySelectorAll('.proj,.sb,.sk,.disc,.mi').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(16px)';el.style.transition='opacity .55s ease,transform .55s ease';io.observe(el);});
+</script>
+</body>
+</html>
